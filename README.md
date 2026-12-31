@@ -55,6 +55,19 @@ The system collects biometric data using sensors, processes the readings through
 
 ---
 
+## Windows host setup
+
+Install Python 3 and create an isolated environment from the repository root.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe server/pico_micropython/server.py
+```
+
+Before launching, match `SERIAL_PORT` in the chosen server to Device Manager and flash the corresponding board firmware separately. The Arduino host is `server/Arduino/server.py`. The Pico MQTT variant is `server/pico_micropython/server_mqtt.py` and also requires a broker. Keep these prototypes on a trusted local network and keep recordings private. Sensor readings cannot diagnose stress or a medical condition.
+
 ## 📂 Project Structure
 
 ```bash
