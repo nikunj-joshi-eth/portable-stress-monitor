@@ -44,7 +44,7 @@ MQTT_TOPIC   = "stressmonitor/harsh_unique123"
 os.makedirs(SESSIONS_DIR, exist_ok=True)
 
 app = Flask(__name__, static_folder=".")
-app.config["SECRET_KEY"] = "stressmonitor"
+app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
 
 latest_data = {
