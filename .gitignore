@@ -26,3 +26,8 @@ Thumbs.db
 # Backup files
 *.bak
 *~
+
+# Local settings and biometric recordings
+.env
+.env.*
+session_*.csv
