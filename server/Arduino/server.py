@@ -30,7 +30,7 @@ BAUD_RATE   = 115200
 
 # ─────────────────────────────────────────
 app = Flask(__name__, static_folder=".")
-app.config["SECRET_KEY"] = "stressmonitor"
+app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 socketio = SocketIO(app, cors_allowed_origins="*", async_mode="threading")
 
 # Latest data snapshot (thread-safe enough for this use case)
